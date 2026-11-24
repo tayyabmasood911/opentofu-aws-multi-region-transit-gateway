@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" style="background:#ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="720" fill="#ffffff" />
+  <rect x="0" y="0" width="1200" height="720" fill="none" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- Grid Pattern Subdued -->
+  <g opacity="0.25">
+    <path d="M0 60 H1200 M0 120 H1200 M0 180 H1200 M0 240 H1200 M0 300 H1200 M0 360 H1200 M0 420 H1200 M0 480 H1200 M0 540 H1200 M0 600 H1200 M0 660 H1200" stroke="#f1f5f9" stroke-width="1" />
+    <path d="M100 0 V720 M200 0 V720 M300 0 V720 M400 0 V720 M500 0 V720 M600 0 V720 M700 0 V720 M800 0 V720 M900 0 V720 M1000 0 V720 M1100 0 V720" stroke="#f1f5f9" stroke-width="1" />
+  </g>
+
+  <!-- Header Section -->
+  <rect x="40" y="28" width="1120" height="68" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="65" y="60" font-size="20" font-weight="700" fill="#0f172a">AWS Multi-Region Transit Gateway Hub-and-Spoke Interconnect</text>
+  <text x="65" y="82" font-size="12" font-weight="500" fill="#64748b">OpenTofu IaC • Automated Peering • Isolated Route Domains • MTU 8500 Jumbo Frames • Zero-Trust Segmentation</text>
+
+  <rect x="1010" y="46" width="130" height="32" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2" />
+  <circle cx="1025" cy="62" r="5" fill="#10b981" />
+  <text x="1037" y="66" font-size="12" font-weight="600" fill="#065f46">99.99% Mesh HA</text>
+
+  <!-- REGION 1: us-east-1 -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="116" width="490" height="520" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+    <path d="M40 116 h490 v46 H40 z" fill="#f8fafc" rx="12" />
+    <rect x="40" y="150" width="490" height="12" fill="#f8fafc" />
+    <line x1="40" y1="162" x2="530" y2="162" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="65" y="145" font-size="15" font-weight="700" fill="#1e293b">Primary Region: us-east-1 (N. Virginia)</text>
+    <rect x="430" y="128" width="85" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+    <text x="442" y="144" font-size="11" font-weight="600" fill="#1d4ed8">ASN: 64512</text>
+  </g>
+
+  <!-- VPC Spoke A (Prod) -->
+  <rect x="60" y="182" width="215" height="120" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2" />
+  <text x="72" y="204" font-size="13" font-weight="700" fill="#0f172a">Prod Workload VPC</text>
+  <text x="72" y="222" font-size="11" font-weight="500" fill="#64748b">CIDR: 10.100.0.0/16</text>
+  <rect x="72" y="234" width="90" height="24" rx="4" fill="#f1f5f9" />
+  <text x="78" y="250" font-size="10" fill="#475569">App Subnet AZ-A</text>
+  <rect x="170" y="234" width="90" height="24" rx="4" fill="#f1f5f9" />
+  <text x="176" y="250" font-size="10" fill="#475569">App Subnet AZ-B</text>
+  <rect x="72" y="266" width="188" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" />
+  <text x="82" y="282" font-size="10" font-weight="600" fill="#0369a1">TGW ENI Attachment Subnets</text>
+
+  <!-- VPC Spoke B (Shared Services) -->
+  <rect x="295" y="182" width="215" height="120" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2" />
+  <text x="307" y="204" font-size="13" font-weight="700" fill="#0f172a">Shared Services VPC</text>
+  <text x="307" y="222" font-size="11" font-weight="500" fill="#64748b">CIDR: 10.101.0.0/16</text>
+  <rect x="307" y="234" width="90" height="24" rx="4" fill="#f1f5f9" />
+  <text x="313" y="250" font-size="10" fill="#475569">CI/CD Agents</text>
+  <rect x="405" y="234" width="90" height="24" rx="4" fill="#f1f5f9" />
+  <text x="413" y="250" font-size="10" fill="#475569">Internal DNS</text>
+  <rect x="307" y="266" width="188" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" />
+  <text x="317" y="282" font-size="10" font-weight="600" fill="#0369a1">TGW ENI Attachment Subnets</text>
+
+  <!-- PRIMARY TRANSIT GATEWAY -->
+  <rect x="90" y="340" width="390" height="140" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
+  <rect x="110" y="358" width="140" height="28" rx="6" fill="url(#primaryGrad)" />
+  <text x="122" y="377" font-size="13" font-weight="700" fill="#ffffff">Transit Gateway Hub</text>
+  <text x="260" y="377" font-size="12" font-weight="600" fill="#1e293b">tgw-primary (us-east-1)</text>
+
+  <!-- TGW Route Tables -->
+  <rect x="110" y="400" width="165" height="65" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="118" y="418" font-size="11" font-weight="700" fill="#0f172a">Prod Spoke Route Table</text>
+  <text x="118" y="434" font-size="10" fill="#475569">• 10.101.0.0/16 → Shared</text>
+  <text x="118" y="450" font-size="10" fill="#475569">• 10.200.0.0/15 → Peering</text>
+
+  <rect x="295" y="400" width="165" height="65" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="303" y="418" font-size="11" font-weight="700" fill="#0f172a">Core Transit Route Table</text>
+  <text x="303" y="434" font-size="10" fill="#475569">• Default Blackhole: Active</text>
+  <text x="303" y="450" font-size="10" fill="#475569">• Propagation: Explicit Only</text>
+
+  <!-- Connector Lines In us-east-1 -->
+  <line x1="167" y1="302" x2="167" y2="340" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2" />
+  <line x1="402" y1="302" x2="402" y2="340" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2" />
+
+  <!-- Security & Flow Logs us-east-1 -->
+  <rect x="90" y="500" width="390" height="44" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+  <text x="105" y="522" font-size="11" font-weight="600" fill="#1e40af">VPC Flow Logs &amp; CW Metrics: 1-min Aggregation</text>
+  <text x="105" y="536" font-size="10" fill="#3b82f6">Encrypted with AWS KMS (Customer Managed Key)</text>
+
+
+  <!-- PEERING INTERCONNECT (CENTER) -->
+  <g filter="url(#shadow)">
+    <rect x="545" y="250" width="110" height="280" rx="10" fill="#ffffff" stroke="#f97316" stroke-width="2" />
+    <path d="M545 250 h110 v36 H545 z" fill="url(#orangeGrad)" rx="10" />
+    <rect x="545" y="276" width="110" height="10" fill="url(#orangeGrad)" />
+    <text x="556" y="272" font-size="11" font-weight="700" fill="#ffffff" text-anchor="start">AWS Backbone</text>
+  </g>
+
+  <!-- Peering Details -->
+  <text x="600" y="310" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">TGW Peering</text>
+  <text x="600" y="324" font-size="9" fill="#64748b" text-anchor="middle">Attachment</text>
+
+  <rect x="555" y="336" width="90" height="32" rx="4" fill="#fff7ed" stroke="#fdba74" stroke-width="1" />
+  <text x="600" y="350" font-size="9" font-weight="600" fill="#c2410c" text-anchor="middle">MTU 8500</text>
+  <text x="600" y="362" font-size="8" fill="#9a3412" text-anchor="middle">Jumbo Frames</text>
+
+  <rect x="555" y="380" width="90" height="32" rx="4" fill="#fff7ed" stroke="#fdba74" stroke-width="1" />
+  <text x="600" y="394" font-size="9" font-weight="600" fill="#c2410c" text-anchor="middle">MACsec Link</text>
+  <text x="600" y="406" font-size="8" fill="#9a3412" text-anchor="middle">256-bit Encrypted</text>
+
+  <rect x="555" y="424" width="90" height="32" rx="4" fill="#fff7ed" stroke="#fdba74" stroke-width="1" />
+  <text x="600" y="438" font-size="9" font-weight="600" fill="#c2410c" text-anchor="middle">Static Routing</text>
+  <text x="600" y="450" font-size="8" fill="#9a3412" text-anchor="middle">Zero Asymmetry</text>
+
+  <text x="600" y="490" font-size="9" font-weight="600" fill="#ea580c" text-anchor="middle">Latency &lt; 65ms</text>
+  <text x="600" y="504" font-size="8" fill="#64748b" text-anchor="middle">Full Mesh Path</text>
+
+  <!-- Bidirectional Peering Arrows -->
+  <line x1="480" y1="410" x2="545" y2="410" stroke="#f97316" stroke-width="3" />
+  <line x1="655" y1="410" x2="720" y2="410" stroke="#f97316" stroke-width="3" />
+
+
+  <!-- REGION 2: us-west-2 -->
+  <g filter="url(#shadow)">
+    <rect x="670" y="116" width="490" height="520" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+    <path d="M670 116 h490 v46 H670 z" fill="#f8fafc" rx="12" />
+    <rect x="670" y="150" width="490" height="12" fill="#f8fafc" />
+    <line x1="670" y1="162" x2="1160" y2="162" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="695" y="145" font-size="15" font-weight="700" fill="#1e293b">Secondary Region: us-west-2 (Oregon)</text>
+    <rect x="1060" y="128" width="85" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+    <text x="1072" y="144" font-size="11" font-weight="600" fill="#1d4ed8">ASN: 64513</text>
+  </g>
+
+  <!-- VPC Spoke C (DR / Secondary Prod) -->
+  <rect x="690" y="182" width="215" height="120" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2" />
+  <text x="702" y="204" font-size="13" font-weight="700" fill="#0f172a">Disaster Recovery VPC</text>
+  <text x="702" y="222" font-size="11" font-weight="500" fill="#64748b">CIDR: 10.200.0.0/16</text>
+  <rect x="702" y="234" width="90" height="24" rx="4" fill="#f1f5f9" />
+  <text x="708" y="250" font-size="10" fill="#475569">DR App AZ-A</text>
+  <rect x="800" y="234" width="90" height="24" rx="4" fill="#f1f5f9" />
+  <text x="808" y="250" font-size="10" fill="#475569">DR App AZ-B</text>
+  <rect x="702" y="266" width="188" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" />
+  <text x="712" y="282" font-size="10" font-weight="600" fill="#0369a1">TGW ENI Attachment Subnets</text>
+
+  <!-- VPC Spoke D (Data & Analytics) -->
+  <rect x="925" y="182" width="215" height="120" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2" />
+  <text x="937" y="204" font-size="13" font-weight="700" fill="#0f172a">Analytics &amp; Data VPC</text>
+  <text x="937" y="222" font-size="11" font-weight="500" fill="#64748b">CIDR: 10.201.0.0/16</text>
+  <rect x="937" y="234" width="90" height="24" rx="4" fill="#f1f5f9" />
+  <text x="943" y="250" font-size="10" fill="#475569">Analytics Nodes</text>
+  <rect x="1035" y="234" width="90" height="24" rx="4" fill="#f1f5f9" />
+  <text x="1045" y="250" font-size="10" fill="#475569">EMR / Glue</text>
+  <rect x="937" y="266" width="188" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" />
+  <text x="947" y="282" font-size="10" font-weight="600" fill="#0369a1">TGW ENI Attachment Subnets</text>
+
+  <!-- SECONDARY TRANSIT GATEWAY -->
+  <rect x="720" y="340" width="390" height="140" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
+  <rect x="740" y="358" width="140" height="28" rx="6" fill="url(#primaryGrad)" />
+  <text x="752" y="377" font-size="13" font-weight="700" fill="#ffffff">Transit Gateway Hub</text>
+  <text x="890" y="377" font-size="12" font-weight="600" fill="#1e293b">tgw-secondary (us-west-2)</text>
+
+  <!-- TGW Route Tables -->
+  <rect x="740" y="400" width="165" height="65" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="748" y="418" font-size="11" font-weight="700" fill="#0f172a">DR Spoke Route Table</text>
+  <text x="748" y="434" font-size="10" fill="#475569">• 10.201.0.0/16 → Analytics</text>
+  <text x="748" y="450" font-size="10" fill="#475569">• 10.100.0.0/15 → Peering</text>
+
+  <rect x="925" y="400" width="165" height="65" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="933" y="418" font-size="11" font-weight="700" fill="#0f172a">Core Transit Route Table</text>
+  <text x="933" y="434" font-size="10" fill="#475569">• Default Blackhole: Active</text>
+  <text x="933" y="450" font-size="10" fill="#475569">• Propagation: Explicit Only</text>
+
+  <!-- Connector Lines In us-west-2 -->
+  <line x1="797" y1="302" x2="797" y2="340" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2" />
+  <line x1="1032" y1="302" x2="1032" y2="340" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2" />
+
+  <!-- Security & Flow Logs us-west-2 -->
+  <rect x="720" y="500" width="390" height="44" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+  <text x="735" y="522" font-size="11" font-weight="600" fill="#1e40af">VPC Flow Logs &amp; CW Metrics: 1-min Aggregation</text>
+  <text x="735" y="536" font-size="10" fill="#3b82f6">Encrypted with AWS KMS (Customer Managed Key)</text>
+
+  <!-- Footer Stats Bar -->
+  <rect x="40" y="652" width="1120" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="60" y="680" font-size="12" font-weight="700" fill="#0f172a">Deployment Architecture Specs:</text>
+  <text x="260" y="680" font-size="12" fill="#475569">OpenTofu &gt;= 1.6.0</text>
+  <text x="380" y="680" font-size="12" fill="#475569">• 4 VPC Mesh Spoke Attachments</text>
+  <text x="610" y="680" font-size="12" fill="#475569">• 2 Dedicated Route Tables / Region</text>
+  <text x="850" y="680" font-size="12" fill="#475569">• 0 Plaintext Packet Exposure</text>
+  <text x="1050" y="680" font-size="12" font-weight="600" fill="#2563eb">Automated CI/CD</text>
+</svg>
