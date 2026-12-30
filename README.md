@@ -2,7 +2,6 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/status-production--ready-brightgreen?style=for-the-badge&logo=git)]()
 [![Domain](https://img.shields.io/badge/domain-Multi--Cloud--IaC--%26--Networking-blueviolet?style=for-the-badge)]()
 [![OpenTofu](https://img.shields.io/badge/OpenTofu-1.6%2B-orange?style=for-the-badge&logo=opentofu)](https://opentofu.org)
 [![AWS](https://img.shields.io/badge/AWS-Transit%20Gateway-232F3E?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/transit-gateway/)
