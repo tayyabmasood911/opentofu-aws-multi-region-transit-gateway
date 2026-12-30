@@ -1,0 +1,11 @@
+# Copy this file to backend.tf and replace placeholder values before running `tofu init`.
+# OpenTofu 1.6+ also supports native client-side state encryption if required.
+terraform {
+  backend "s3" {
+    bucket         = "REPLACE_WITH_YOUR_TFSTATE_BUCKET"
+    key            = "network/multi-region-tgw/terraform.tfstate"
+    region         = "us-east-1"
+    dynamodb_table = "REPLACE_WITH_YOUR_TF_LOCK_TABLE"
+    encrypt        = true
+  }
+}
